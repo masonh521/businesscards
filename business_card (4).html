@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Urban Playground — Business Card</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 48px;
+    padding: 60px 24px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .label {
+    color: #8A8070;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .card {
+    width: 630px;
+    height: 360px;
+    border-radius: 12px;
+    background: #0D1428;
+    border: 1px solid rgba(200,136,42,0.25);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  /* FRONT */
+  .card-front {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    grid-template-columns: 1fr 1px 1fr;
+    height: 100%;
+  }
+  .front-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 32px 16px;
+  }
+  .logo-img {
+    width: 240px;
+  }
+  .tagline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8A8070;
+    line-height: 1.5;
+    text-align: center;
+    padding: 14px 40px;
+    grid-column: 1 / -1;
+  }
+  .divider-v {
+    background: rgba(200,136,42,0.2);
+    margin: 32px 0;
+  }
+  .front-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 44px 40px;
+  }
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+  .founder {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #C8882A;
+    margin-bottom: 24px;
+  }
+  .ct {
+    font-size: 13px;
+    font-weight: 300;
+    color: #F0EBE0;
+    margin-bottom: 8px;
+  }
+
+  /* BACK */
+  .card-back {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 36px 40px;
+    position: relative;
+    height: 100%;
+    gap: 24px;
+  }
+  .back-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    flex: 1;
+    text-align: left;
+  }
+  .back-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .qr-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 6px;
+  }
+  .qr-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8A8070;
+  }
+  .badge {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #C8882A;
+    border: 1px solid rgba(200,136,42,0.35);
+    padding: 4px 14px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: rgba(200,136,42,0.3);
+    border-style: solid;
+  }
+  .ctl { top: 16px; left: 16px; border-width: 1px 0 0 1px; }
+  .ctr { top: 16px; right: 16px; border-width: 1px 1px 0 0; }
+  .cbl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; }
+  .cbr { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
+  .back-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .back-head em { color: #C8882A; font-style: italic; }
+  .back-div {
+    width: 36px;
+    height: 1px;
+    background: rgba(200,136,42,0.4);
+    margin: 18px 0;
+  }
+  .back-line {
+    font-size: 14px;
+    font-weight: 300;
+    color: #F0EBE0;
+    line-height: 1.9;
+  }
+  .gold { color: #C8882A; font-weight: 500; }
+  .back-url {
+    font-size: 12px;
+    font-weight: 300;
+    color: #8A8070;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+  <p class="label">Front</p>
+  <div class="card card-front">
+    <div class="front-left">
+      <img src="Untitled_design__2_.png" alt="Urban Playground" class="logo-img" />
+    </div>
+    <div class="divider-v"></div>
+    <div class="front-right">
+      <p class="name">Mason Hays</p>
+      <p class="founder">Founder</p>
+      <p class="ct">(310) 922-8092</p>
+      <p class="ct">mason@urbanplaygroundgames.com</p>
+      <p class="ct">www.urbanplaygroundgames.com</p>
+    </div>
+    <p class="tagline">Most teams are just coworkers. Yours doesn't have to be.</p>
+  </div>
+
+  <p class="label">Back</p>
+  <div class="card card-back">
+    <div class="corner ctl"></div>
+    <div class="corner ctr"></div>
+    <div class="corner cbl"></div>
+    <div class="corner cbr"></div>
+
+    <!-- Left: copy -->
+    <div class="back-left">
+      <p class="back-head">This card is worth something.<br><em>If you play it right.</em></p>
+      <div class="back-div"></div>
+      <p class="badge">◈ 001 ◈</p>
+      <div class="back-div"></div>
+      <p class="back-line">Trade this card for something. The more creative the better.</p>
+      <p class="back-line">Show us what you got in return.</p>
+      <p class="back-line">We'll take <span class="gold">10% off</span> your first experience.</p>
+      <p class="back-url">URBANPLAYGROUNDGAMES.COM/CARDS</p>
+    </div>
+
+    <!-- Right: QR code -->
+    <div class="back-right">
+      <img src="Untitled_design__3_.png" alt="QR Code" class="qr-img" />
+      <p class="qr-label">Scan to play</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
